@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les congés payés - Guide pratique</title>
+<style>
+  :root{
+    --navy:#1E4E66;
+    --mint:#30DD92;
+    --mint-soft:#e4fbf0;
+    --navy-soft:#eaf1f5;
+    --grey:#5a6b73;
+    --line:#d7e0e4;
+    --bg:#f6f9fa;
+    --white:#ffffff;
+    --no:#e57373;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:Calibri,Verdana,Segoe UI,sans-serif;
+    color:var(--navy);
+    background:var(--bg);
+    line-height:1.55;
+    padding:0 16px 60px;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+
+  header{
+    background:var(--navy);
+    color:var(--white);
+    border-radius:0 0 18px 18px;
+    padding:38px 34px 32px;
+    margin:0 -16px 34px;
+    text-align:center;
+  }
+  header .tag{
+    display:inline-block;
+    background:var(--mint);
+    color:var(--navy);
+    font-weight:700;
+    font-size:.78rem;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    padding:5px 14px;
+    border-radius:30px;
+    margin-bottom:14px;
+  }
+  header h1{font-size:2rem;font-weight:700;margin-bottom:8px;}
+  header p{color:#bcd5e0;font-size:1.02rem;max-width:600px;margin:0 auto;}
+
+  h2.section{
+    font-size:1.45rem;
+    color:var(--navy);
+    margin:46px 0 18px;
+    padding-bottom:10px;
+    border-bottom:3px solid var(--mint);
+    display:flex;align-items:center;gap:10px;
+  }
+  h2.section .ico{
+    background:var(--mint-soft);
+    width:38px;height:38px;border-radius:10px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:1.2rem;flex-shrink:0;
+  }
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+  .card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+    border-top:4px solid var(--mint);
+  }
+  .card h3{font-size:1.08rem;margin-bottom:8px;color:var(--navy);}
+  .card .big{font-size:1.5rem;font-weight:700;color:var(--mint);display:block;line-height:1.15;margin-bottom:6px;}
+  .card .big.sm{font-size:1.3rem;}
+  .card p{font-size:.94rem;color:var(--grey);}
+  .card .cyim-flag{
+    display:inline-block;margin-top:10px;background:var(--mint-soft);color:#16915e;
+    font-weight:700;font-size:.82rem;padding:6px 12px;border-radius:8px;border-left:3px solid var(--mint);
+  }
+
+  /* Frise chronologique SVG */
+  .timeline{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 24px 20px;
+    margin-top:8px;
+    overflow-x:auto;
+  }
+  .timeline svg{display:block;min-width:620px;width:100%;height:auto;}
+  .pills{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.85rem;}
+  .pill{display:flex;align-items:center;gap:7px;color:var(--grey);}
+  .dot{width:14px;height:14px;border-radius:4px;display:inline-block;}
+  .tl-note{margin-top:16px;font-size:.88rem;color:var(--grey);background:var(--navy-soft);padding:12px 16px;border-radius:10px;border-left:4px solid var(--navy);}
+  .tl-cyim{background:var(--mint-soft);border-left-color:var(--mint);margin-top:10px;}
+
+  /* FAQ */
+  .faq-item{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:12px;
+    margin-bottom:10px;
+    overflow:hidden;
+    transition:border-color .2s;
+  }
+  .faq-item.open{border-color:var(--mint);box-shadow:0 4px 14px rgba(30,78,102,.07);}
+  .faq-q{
+    display:flex;align-items:center;gap:14px;
+    padding:16px 20px;cursor:pointer;font-weight:600;font-size:1.02rem;
+    user-select:none;
+  }
+  .faq-q:hover{background:var(--navy-soft);}
+  .faq-num{
+    flex-shrink:0;width:30px;height:30px;border-radius:8px;
+    background:var(--navy);color:var(--white);
+    display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;
+  }
+  .faq-q .arrow{margin-left:auto;color:var(--mint);font-size:1.3rem;transition:transform .25s;line-height:1;}
+  .faq-item.open .arrow{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-a-inner{padding:0 20px 20px 64px;font-size:.96rem;color:#33454d;}
+  .badge{
+    display:inline-block;font-weight:700;font-size:.8rem;
+    padding:3px 12px;border-radius:20px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px;
+  }
+  .badge.oui{background:var(--mint-soft);color:#16915e;}
+  .badge.non{background:#fdecea;color:#c0392b;}
+  .badge.nuance{background:#fff4e0;color:#b9770e;}
+  .faq-a-inner p{margin-bottom:10px;}
+  .faq-a-inner ul{margin:6px 0 12px 18px;}
+  .faq-a-inner li{margin-bottom:6px;}
+  .src{
+    font-size:.8rem;color:var(--grey);font-style:italic;
+    border-top:1px dashed var(--line);padding-top:8px;margin-top:6px;
+  }
+  .highlight{background:var(--mint-soft);border-radius:8px;padding:10px 14px;border-left:3px solid var(--mint);display:block;margin-bottom:10px;}
+
+  .schema{margin:10px 0;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px;}
+  .schema svg{display:block;width:100%;height:auto;}
+
+  footer{margin-top:50px;text-align:center;font-size:.82rem;color:var(--grey);border-top:1px solid var(--line);padding-top:20px;}
+  .controls{display:flex;gap:10px;justify-content:flex-end;margin:0 0 6px;}
+  .ctrl-btn{
+    background:var(--white);border:1px solid var(--line);color:var(--navy);
+    font-family:inherit;font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;
+  }
+  .ctrl-btn:hover{background:var(--navy-soft);}
+  @media(max-width:560px){
+    header h1{font-size:1.5rem;}
+    .faq-a-inner{padding-left:20px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="tag">Guide pratique RH</span>
+    <h1>Les congés payés</h1>
+    <p>Comprendre l'acquisition, la prise et les règles applicables (décompte en jours ouvrés).</p>
+  </header>
+
+  <!-- PRINCIPES -->
+  <h2 class="section"><span class="ico">📅</span>Les principes de base</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Acquisition</h3>
+      <span class="big">2,08 jours ouvrés / mois</span>
+      <p>par mois travaillé, soit <strong>25 CP (5 semaines)</strong> sur une année complète.</p>
+    </div>
+    <div class="card">
+      <h3>Période d'acquisition</h3>
+      <span class="big sm">1ᵉʳ juin N<br>au 31 mai N+1</span>
+      <p>Les droits constitués sont appelés <em>« CP en cours d'acquisition »</em>.</p>
+    </div>
+    <div class="card">
+      <h3>Période de prise</h3>
+      <span class="big sm">1ᵉʳ juin N+1<br>au 31 mai N+2</span>
+      <p>Période durant laquelle les CP acquis sont posés.</p>
+      <span class="cyim-flag">+ 1 mois propre à CYIM : prise possible jusqu'au 30 juin N+2</span>
+    </div>
+  </div>
+
+  <!-- FRISE -->
+  <h2 class="section"><span class="ico">⏳</span>Frise chronologique</h2>
+  <div class="timeline">
+    <svg viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" font-family="Calibri,Verdana,sans-serif">
+      <!-- 2 périodes égales de 240px (=12 mois), +20px pour le mois CYIM -->
+      <rect x="40" y="55" width="240" height="44" fill="#1E4E66" rx="6"/>
+      <rect x="280" y="55" width="240" height="44" fill="#30DD92"/>
+      <rect x="520" y="55" width="20" height="44" fill="#e4fbf0" stroke="#30DD92" stroke-dasharray="3 2"/>
+      <!-- labels segments -->
+      <text x="160" y="82" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Acquisition des CP</text>
+      <text x="400" y="82" text-anchor="middle" fill="#1E4E66" font-size="14" font-weight="700">Prise des CP</text>
+      <text x="530" y="44" text-anchor="middle" fill="#16915e" font-size="11" font-weight="700">+1 mois CYIM</text>
+      <line x1="530" y1="48" x2="530" y2="55" stroke="#16915e" stroke-width="1.5"/>
+      <!-- ticks -->
+      <line x1="40" y1="50" x2="40" y2="104" stroke="#1E4E66" stroke-width="2"/>
+      <line x1="280" y1="50" x2="280" y2="104" stroke="#1E4E66" stroke-width="2"/>
+      <line x1="520" y1="50" x2="520" y2="104" stroke="#1E4E66" stroke-width="2"/>
+      <line x1="540" y1="50" x2="540" y2="104" stroke="#30DD92" stroke-width="2"/>
+      <!-- date labels alignés sous chaque tick -->
+      <text x="40" y="122" text-anchor="middle" fill="#5a6b73" font-size="12" font-weight="700">1ᵉʳ juin N</text>
+      <text x="280" y="122" text-anchor="middle" fill="#5a6b73" font-size="12" font-weight="700">31 mai N+1</text>
+      <text x="280" y="136" text-anchor="middle" fill="#5a6b73" font-size="11">1ᵉʳ juin N+1</text>
+      <text x="520" y="122" text-anchor="middle" fill="#5a6b73" font-size="12" font-weight="700">31 mai N+2</text>
+      <text x="552" y="136" text-anchor="middle" fill="#16915e" font-size="11" font-weight="700">30 juin N+2</text>
+    </svg>
+    <div class="pills">
+      <span class="pill"><span class="dot" style="background:var(--navy)"></span> Acquisition (1ᵉʳ juin N au 31 mai N+1)</span>
+      <span class="pill"><span class="dot" style="background:var(--mint)"></span> Prise (1ᵉʳ juin N+1 au 31 mai N+2)</span>
+      <span class="pill"><span class="dot" style="background:var(--mint-soft);border:1px solid var(--mint)"></span> Mois supplémentaire CYIM (jusqu'au 30 juin N+2)</span>
+    </div>
+    <div class="tl-note">
+      <strong>Anticipation possible.</strong> Vous n'êtes pas obligé d'attendre la période de prise : les CP déjà présents dans votre compteur « en cours d'acquisition » peuvent être posés par anticipation. Vous ne pouvez simplement pas poser plus que ce qui est déjà acquis.
+    </div>
+    <div class="tl-note tl-cyim">
+      <strong>Spécificité CYIM.</strong> La période de prise est prolongée d'un mois, jusqu'au 30 juin N+2, pour vous laisser plus de souplesse pour solder vos CP.
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <h2 class="section"><span class="ico">❓</span>Vos questions fréquentes</h2>
+  <div class="controls">
+    <button class="ctrl-btn" id="openAll">Tout déplier</button>
+    <button class="ctrl-btn" id="closeAll">Tout replier</button>
+  </div>
+  <div id="faq"></div>
+
+  <footer>
+    Document pédagogique interne. À titre informatif, ne se substitue pas aux textes légaux et conventionnels (Code du travail, convention collective SYNTEC - IDCC 1486).<br>
+    Dernière mise à jour : juin 2026.
+  </footer>
+
+</div>
+
+<script>
+const faqData = [
+  {
+    q:"Puis-je poser mes congés sans en discuter avec mon manager ?",
+    type:"non", badge:"Non",
+    html:`<p>La pose des congés suppose toujours un <strong>échange préalable avec votre manager</strong>. La demande doit avoir été vue avec lui <strong>avant</strong> d'être saisie dans Lucca : la saisie dans l'outil officialise un accord déjà discuté, elle ne le remplace pas.</p>
+    <span class="highlight"><strong>Délais d'anticipation CYIM :</strong> au moins <strong>1 mois</strong> avant la date de départ, et au moins <strong>2 mois</strong> pour les congés d'été.</span>`
+  },
+  {
+    q:"Un salarié en arrêt maladie acquiert-il des congés payés ?",
+    type:"oui", badge:"Oui",
+    html:`<p>Les salariés acquièrent des congés payés <strong>pendant leurs arrêts de travail</strong>, y compris en cas de maladie non professionnelle.</p>
+    <div class="schema">
+      <svg viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg" font-family="Calibri,Verdana,sans-serif">
+        <rect x="10" y="15" width="280" height="100" rx="10" fill="#eaf1f5" stroke="#1E4E66" stroke-width="1.5"/>
+        <rect x="310" y="15" width="280" height="100" rx="10" fill="#e4fbf0" stroke="#30DD92" stroke-width="1.5"/>
+        <text x="150" y="42" text-anchor="middle" fill="#1E4E66" font-size="13" font-weight="700">Maladie / accident</text>
+        <text x="150" y="60" text-anchor="middle" fill="#1E4E66" font-size="13" font-weight="700">non professionnel</text>
+        <text x="150" y="92" text-anchor="middle" fill="#1E4E66" font-size="20" font-weight="700">2 jours ouvrables / mois</text>
+        <text x="150" y="108" text-anchor="middle" fill="#5a6b73" font-size="11">plafond 24 jours ouvrables / période</text>
+        <text x="450" y="42" text-anchor="middle" fill="#16915e" font-size="13" font-weight="700">Accident du travail /</text>
+        <text x="450" y="60" text-anchor="middle" fill="#16915e" font-size="13" font-weight="700">maladie professionnelle</text>
+        <text x="450" y="92" text-anchor="middle" fill="#16915e" font-size="20" font-weight="700">2,5 jours ouvrables / mois</text>
+        <text x="450" y="108" text-anchor="middle" fill="#5a6b73" font-size="11">acquisition normale</text>
+      </svg>
+    </div>
+    <p class="src">Le Code du travail s'exprime en jours ouvrables. CYIM décompte en jours ouvrés (2,08/mois). L'équivalent ouvré du plafond de 24 jours ouvrables est de 20 jours ouvrés. À articuler avec le paramétrage Lucca.</p>`
+  },
+  {
+    q:"Un salarié à temps partiel a-t-il moins de congés payés ?",
+    type:"non", badge:"Non",
+    html:`<p>Un salarié à temps partiel bénéficie <strong>exactement des mêmes droits</strong> qu'un salarié à temps complet : il acquiert lui aussi 5 semaines de congés payés.</p>
+    <p>Ce qui change, c'est <strong>la façon de les décompter</strong>. On décompte à partir du premier jour qui aurait dû être travaillé, puis tous les jours ouvrés suivants de la période d'absence, qu'ils soient habituellement travaillés ou non.</p>
+    <span class="highlight"><strong>Exemple.</strong> Un salarié travaillant les lundi, mardi et jeudi qui pose une semaine complète se voit décompter 5 jours ouvrés (et non 3). Une semaine de vacances « coûte » donc une semaine de CP, comme pour un temps plein.</span>`
+  },
+  {
+    q:"Peut-on prendre des congés avant de les avoir acquis ?",
+    type:"oui", badge:"Oui",
+    html:`<p>Les congés <strong>déjà présents dans le compteur</strong> peuvent être posés avant la période habituelle de prise : c'est la <strong>prise par anticipation</strong>.</p>
+    <p>Les salariés <strong>nouvellement embauchés</strong> peuvent eux aussi poser leurs congés dès leur acquisition, sans attendre la fin de la période de référence.</p>
+    <p><strong>Dans tous les cas, la pose reste soumise à l'accord du manager.</strong></p>
+    <p class="src">Limite : on ne peut pas poser plus de jours que ceux réellement acquis. L'anticipation avance la date de prise, elle ne crée pas de droit supplémentaire.</p>`
+  },
+  {
+    q:"Existe-t-il un minimum de congés à prendre en une seule fois ?",
+    type:"oui", badge:"Oui",
+    html:`<p>Le salarié doit pouvoir bénéficier, au titre de son congé principal, d'une <strong>période continue de repos d'au moins deux semaines</strong> pendant la période légale de prise des congés, soit entre le <strong>1ᵉʳ mai et le 31 octobre</strong>. En jours ouvrés, cela correspond en pratique à <strong>10 jours ouvrés consécutifs</strong>.</p>
+    <span class="highlight">En clair : une coupure d'au moins deux semaines doit rester possible dans la période estivale.</span>
+    <p class="src">Articles L.3141-17 à L.3141-23 du Code du travail.</p>`
+  },
+  {
+    q:"Un employeur peut-il imposer les dates de congés ?",
+    type:"oui", badge:"Oui",
+    html:`<p>À défaut d'accord collectif prévoyant d'autres règles, c'est <strong>l'employeur qui fixe</strong> la période de prise et l'ordre des départs. Le salarié ne choisit donc pas librement ses dates.</p>
+    <p>Il tient compte de critères tels que la situation de famille, l'ancienneté, ou l'activité chez d'éventuels autres employeurs.</p>
+    <span class="highlight">Dans tous les cas, la pose reste <strong>soumise à l'accord du manager</strong>.</span>`
+  },
+  {
+    q:"L'employeur peut-il modifier des congés déjà acceptés ?",
+    type:"nuance", badge:"Oui, mais",
+    html:`<p>Sauf circonstances exceptionnelles, l'employeur doit respecter un <strong>délai de prévenance d'au moins un mois</strong> avant la date de départ prévue.</p>
+    <p>Passé ce délai, toute modification devient beaucoup plus difficile à justifier. Le même délai s'applique au salarié qui souhaiterait modifier des dates validées.</p>`
+  },
+  {
+    q:"Peut-on perdre des congés payés ?",
+    type:"oui", badge:"Oui",
+    html:`<p>Le principe reste que les congés doivent être <strong>pris pendant la période prévue</strong> : les jours non posés à l'échéance sont en principe perdus.</p>
+    <p>Exception importante : lorsque le salarié n'a pas pu les prendre <strong>en raison d'un arrêt de travail</strong>, il bénéficie d'un mécanisme de report.</p>
+    <span class="highlight">Chez CYIM, la période de prise allongée jusqu'au 30 juin N+2 vous donne un mois de plus pour éviter la perte de jours.</span>`
+  },
+  {
+    q:"Combien de temps conserve-t-on ses congés après un arrêt maladie ?",
+    type:"oui", badge:"15 mois",
+    html:`<p>Les congés non pris en raison d'un arrêt de travail peuvent être <strong>reportés pendant 15 mois</strong>.</p>
+    <p>Le point de départ dépend de la situation :</p>
+    <ul>
+      <li>Le délai court à compter de l'<strong>information du salarié</strong> par l'employeur sur ses droits à congés.</li>
+      <li>Si l'employeur n'a pas informé le salarié, le délai de 15 mois <strong>ne commence pas à courir</strong> : les droits sont préservés.</li>
+    </ul>
+    <p class="src">L'information écrite du salarié sur son solde est donc une étape clé pour sécuriser le report.</p>`
+  },
+  {
+    q:"Si un salarié tombe malade pendant ses congés, perd-il ses vacances ?",
+    type:"non", badge:"Non",
+    html:`<p>Les jours de congés qui <strong>coïncident avec un arrêt maladie peuvent être reportés</strong>. Le salarié ne perd plus automatiquement les jours concernés.</p>
+    <p>Concrètement, les jours de congé « écrasés » par l'arrêt ne sont pas décomptés comme pris : ils restent dus et pourront être reposés ultérieurement.</p>
+    <p class="src">Le salarié doit transmettre son arrêt de travail dans les conditions habituelles pour faire valoir ce droit.</p>`
+  },
+  {
+    q:"Un salarié peut-il renoncer à ses congés contre une indemnité ?",
+    type:"non", badge:"Non",
+    html:`<p>Les congés payés ont pour finalité de permettre au salarié de <strong>se reposer effectivement</strong>. Ils ne peuvent donc pas être remplacés par une somme d'argent.</p>
+    <p>Seule exception : la <strong>rupture du contrat</strong>. À cette occasion, les CP acquis et non pris donnent lieu à une indemnité compensatrice de congés payés.</p>`
+  },
+  {
+    q:"Que deviennent mes congés payés en cas de démission ou de licenciement ?",
+    type:"oui", badge:"Indemnisés",
+    html:`<p>À la rupture du contrat (démission, licenciement, fin de CDD, rupture conventionnelle), les CP <strong>acquis et non pris</strong> sont versés sous forme d'<strong>indemnité compensatrice de congés payés</strong> sur le solde de tout compte.</p>
+    <p>Cela vaut aussi bien pour les congés de la période en cours d'acquisition que pour ceux de la période précédente non soldés.</p>
+    <p class="src">C'est la seule situation où des CP peuvent être convertis en argent.</p>`
+  }
+];
+
+const colorByType = {oui:"oui",non:"non",nuance:"nuance"};
+const container = document.getElementById('faq');
+
+faqData.forEach((item, i)=>{
+  const el = document.createElement('div');
+  el.className = 'faq-item';
+  el.innerHTML = `
+    <div class="faq-q">
+      <span class="faq-num">${i+1}</span>
+      <span>${item.q}</span>
+      <span class="arrow">+</span>
+    </div>
+    <div class="faq-a">
+      <div class="faq-a-inner">
+        <span class="badge ${colorByType[item.type]}">${item.badge}</span>
+        ${item.html}
+      </div>
+    </div>`;
+  const q = el.querySelector('.faq-q');
+  const a = el.querySelector('.faq-a');
+  q.addEventListener('click', ()=>{
+    const isOpen = el.classList.contains('open');
+    if(isOpen){ el.classList.remove('open'); a.style.maxHeight = null; }
+    else { el.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+  });
+  container.appendChild(el);
+});
+
+function setAll(open){
+  document.querySelectorAll('.faq-item').forEach(el=>{
+    const a = el.querySelector('.faq-a');
+    if(open){ el.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    else{ el.classList.remove('open'); a.style.maxHeight = null; }
+  });
+}
+document.getElementById('openAll').addEventListener('click', ()=>setAll(true));
+document.getElementById('closeAll').addEventListener('click', ()=>setAll(false));
+</script>
+</body>
+</html>
